@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lighthouse Keeper's Study — Escape Room</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.min.js"}}
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+  <div id="vignette"></div>
+
+  <header id="hud-top">
+    <div id="hud-title">THE LIGHTHOUSE KEEPER'S STUDY</div>
+    <div id="objective"><span id="objective-label">Objective</span><span id="objective-text">Search the study for a way out.</span></div>
+    <div id="hud-stats">
+      <div class="stat"><label>TIME</label><strong id="timer">00:00</strong></div>
+      <div class="stat"><label>SCORE</label><strong id="score">1000</strong></div>
+      <div class="stat"><label>LOCKS</label><strong id="locks">0 / 3</strong></div>
+    </div>
+    <nav id="hud-buttons">
+      <button id="btn-hint" title="Hint (H)">Hint</button>
+      <button id="btn-notebook" title="Clue notebook (N)">Notebook</button>
+      <button id="btn-pause" title="Pause (P)">Pause</button>
+      <button id="btn-mute" title="Mute (M)">Sound</button>
+    </nav>
+  </header>
+
+  <div id="hover-label"></div>
+  <div id="toast"></div>
+  <div id="hint-bar"></div>
+
+  <section id="inventory-wrap">
+    <div id="inventory-label">INVENTORY <span>click an item, then click where to use it · click two items to combine</span></div>
+    <div id="inventory"></div>
+  </section>
+
+  <aside id="notebook" class="panel hidden">
+    <div class="panel-head"><h2>Keeper's Notebook</h2><button class="close" data-close="notebook">×</button></div>
+    <p class="panel-sub">Clues you have found, copied down automatically.</p>
+    <ul id="clue-list"></ul>
+  </aside>
+
+  <section id="keypad" class="panel hidden">
+    <div class="panel-head"><h2>Iron Safe</h2><button class="close" data-close="keypad">×</button></div>
+    <div id="keypad-display">· · · ·</div>
+    <div id="keypad-grid"></div>
+    <p class="panel-sub">Four brass buttons. The lens may know the number.</p>
+  </section>
+
+  <section id="clock-panel" class="panel hidden">
+    <div class="panel-head"><h2>Stopped Clock</h2><button class="close" data-close="clock-panel">×</button></div>
+    <div id="clock-readout">12:00</div>
+    <div class="dial-row">
+      <div class="dial"><label>HOUR</label><button id="hour-minus">−</button><button id="hour-plus">+</button></div>
+      <div class="dial"><label>MINUTE</label><button id="min-minus">−</button><button id="min-plus">+</button></div>
+    </div>
+    <button id="clock-confirm" class="big-btn">Wind the clock</button>
+    <p class="panel-sub">Set the hands to a time the keeper wrote down.</p>
+  </section>
+
+  <section id="title-card" class="card">
+    <div class="card-inner">
+      <div class="card-kicker">A STORM · A LOCKED STUDY · ONE LAMP</div>
+      <h1>The Lighthouse<br>Keeper's Study</h1>
+      <p>The relief keeper locked the door from the outside and the storm took the
+      telephone wire. Six chained puzzles stand between you and the dawn:
+      a hidden key, a faded logbook, a stopped clock, a sleeping lens,
+      an iron safe, and three signal levers.</p>
+      <div class="how">
+        <span><b>Drag</b> or <b>←→↑↓</b> look around</span>
+        <span><b>Click</b> objects to inspect &amp; use</span>
+        <span><b>H</b> hint · <b>N</b> notebook · <b>P</b> pause · <b>M</b> mute · <b>R</b> restart</span>
+      </div>
+      <button id="btn-start" class="big-btn gold">Begin the night watch</button>
+    </div>
+  </section>
+
+  <section id="pause-card" class="card hidden">
+    <div class="card-inner small">
+      <h1>Paused</h1>
+      <p>The storm waits. So does the lamp.</p>
+      <button id="btn-resume" class="big-btn gold">Resume</button>
+      <button id="btn-restart" class="big-btn">Restart the night</button>
+    </div>
+  </section>
+
+  <section id="victory-card" class="card hidden">
+    <div class="card-inner small victory">
+      <div class="card-kicker">DAWN · THE DOOR STANDS OPEN</div>
+      <h1>You Escaped!</h1>
+      <div id="victory-stats"></div>
+      <p id="victory-line">The lamp turns on, patient as ever. You step out into the washed, gold morning.</p>
+      <button id="btn-again" class="big-btn gold">Play again (R)</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
