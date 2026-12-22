@@ -116,13 +116,15 @@ button{font-family:inherit;cursor:pointer}
 .big-btn:hover{background:rgba(255,240,200,.18)}
 .big-btn.gold{background:linear-gradient(180deg,#ffcf7d,#d99a35);color:#3a2405;border-color:#ffe9b8;
   font-weight:bold;box-shadow:0 6px 24px rgba(255,180,70,.35)}
-#victory-card{justify-content:flex-end;padding-right:4vw;background:none;pointer-events:none}
-#victory-card .card-inner{pointer-events:auto}
-#victory-stats{display:flex;gap:10px;justify-content:center;margin:16px 0 4px}
+#victory-card{justify-content:flex-end;padding-right:3vw;background:none;pointer-events:none}
+#victory-card .card-inner{pointer-events:auto;width:min(392px,92vw);padding:24px 28px}
+#victory-card .card-inner h1{font-size:40px}
+#victory-card .card-inner p{font-size:15.5px;margin:10px 0}
+#victory-stats{display:flex;gap:8px;justify-content:center;margin:12px 0 2px}
 #victory-stats .vstat{background:rgba(255,240,200,.1);border:1px solid rgba(255,207,125,.55);
-  border-radius:12px;padding:8px 16px;min-width:96px}
+  border-radius:12px;padding:6px 10px;min-width:78px}
 #victory-stats label{display:block;font-size:10px;letter-spacing:2px;color:#8fd8d2}
-#victory-stats strong{font-size:24px;color:#ffe9b8}
+#victory-stats strong{font-size:20px;color:#ffe9b8}
 @media (max-width:900px){
   #hud-title{display:none}.card-inner h1{font-size:38px}
   .slot{width:62px;height:66px}#objective{font-size:14px}
